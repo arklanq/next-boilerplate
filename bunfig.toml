@@ -1,5 +1,5 @@
 # Bun is the only runtime: `bun run` executes package binaries with `#!/usr/bin/env node`
-# shebangs (next, eslint, playwright, ...) under Bun instead of Node.js.
+# shebangs (next, playwright, ...) under Bun instead of Node.js.
 [run]
 bun = true
 
@@ -12,3 +12,136 @@ preload = ["./tests/unit/setup.ts"]
 printWidth = 120
 trailingComma = "none"
 experimentalTernaries = true
+
+[lint]
+plugins = [
+  { name = "next-js", specifier = "@next/eslint-plugin-next" },
+  "eslint-plugin-simple-import-sort"
+]
+
+[lint.rules]
+# JavaScript correctness.
+no-fallthrough = "off"
+no-case-declarations = "error"
+no-cond-assign = "error"
+no-constant-binary-expression = ["error", { allowLiteralToggle = false }]
+no-constant-condition = "error"
+no-control-regex = "error"
+no-delete-var = "error"
+no-empty = "error"
+no-empty-character-class = "error"
+no-empty-pattern = ["error", { allowObjectPatternsAsParameters = false }]
+no-ex-assign = "error"
+no-extra-boolean-cast = "error"
+no-global-assign = "error"
+no-loss-of-precision = ["error", { ignoreDecimals = false }]
+no-octal = "error"
+no-prototype-builtins = "error"
+no-regex-spaces = "error"
+no-self-assign = "error"
+no-unused-private-class-members = "error"
+no-useless-backreference = "error"
+no-useless-catch = "error"
+no-var = "error"
+require-yield = "error"
+
+# TypeScript conventions.
+"@typescript-eslint/ban-ts-comment" = "error"
+"@typescript-eslint/explicit-member-accessibility" = "error"
+"@typescript-eslint/no-duplicate-enum-values" = "error"
+"@typescript-eslint/no-empty-object-type" = "error"
+"@typescript-eslint/no-explicit-any" = "error"
+"@typescript-eslint/no-import-type-side-effects" = "error"
+"@typescript-eslint/no-namespace" = ["error", { allowDeclarations = false }]
+"@typescript-eslint/no-non-null-asserted-optional-chain" = "error"
+"@typescript-eslint/no-require-imports" = "error"
+"@typescript-eslint/no-unsafe-declaration-merging" = "error"
+"@typescript-eslint/no-unsafe-function-type" = "error"
+"@typescript-eslint/no-wrapper-object-types" = "error"
+
+# Import validation and sorting.
+"import/default" = "error"
+"import/export" = "error"
+"import/namespace" = "error"
+"import/no-anonymous-default-export" = "warn"
+"import/no-duplicates" = "warn"
+"import/no-named-as-default" = "warn"
+"import/no-named-as-default-member" = "warn"
+"import/no-self-import" = "warn"
+"import/no-unresolved" = ["error", { ignore = ["^bun:"] }]
+
+"simple-import-sort/exports" = "warn"
+"simple-import-sort/imports" = ["warn", { groups = [["^\\u0000", "^node:", "^@?\\w", "^", "^\\."]] }]
+
+# React and JSX.
+no-restricted-syntax = [
+  "error",
+  { selector = "TSQualifiedName[left.name=\"React\"]", message = "Do not use the `React.*` namespace. Import the symbol directly, e.g. `import type { ReactNode } from \"react\"`." },
+  { selector = "MemberExpression[object.name=\"React\"]", message = "Do not use the `React.*` namespace. Import the symbol directly, e.g. `import { useState } from \"react\"`." }
+]
+"react/display-name" = "error"
+"react/jsx-no-comment-textnodes" = "error"
+"react/jsx-no-duplicate-props" = "error"
+"react/jsx-no-undef" = "error"
+"react/jsx-uses-vars" = "error"
+"react/no-children-prop" = "error"
+"react/no-danger-with-children" = "error"
+"react/no-deprecated" = "error"
+"react/no-direct-mutation-state" = "error"
+"react/no-find-dom-node" = "error"
+"react/no-is-mounted" = "error"
+"react/no-render-return-value" = "error"
+"react/no-string-refs" = "error"
+"react/no-unescaped-entities" = "error"
+"react/require-render-return" = "error"
+
+# React Hooks and React Compiler.
+"react-hooks/config" = "error"
+"react-hooks/error-boundaries" = "error"
+"react-hooks/exhaustive-deps" = "warn"
+"react-hooks/gating" = "error"
+"react-hooks/globals" = "error"
+"react-hooks/immutability" = "error"
+"react-hooks/incompatible-library" = "warn"
+"react-hooks/preserve-manual-memoization" = "error"
+"react-hooks/purity" = "error"
+"react-hooks/refs" = "error"
+"react-hooks/set-state-in-effect" = "error"
+"react-hooks/set-state-in-render" = "error"
+"react-hooks/static-components" = "error"
+"react-hooks/unsupported-syntax" = "warn"
+"react-hooks/use-memo" = "error"
+
+# Next.js Core Web Vitals.
+"@next/next/google-font-display" = "warn"
+"@next/next/google-font-preconnect" = "warn"
+"@next/next/inline-script-id" = "error"
+"@next/next/next-script-for-ga" = "warn"
+"@next/next/no-assign-module-variable" = "error"
+"@next/next/no-async-client-component" = "warn"
+"@next/next/no-before-interactive-script-outside-document" = "warn"
+"@next/next/no-css-tags" = "warn"
+"@next/next/no-document-import-in-page" = "error"
+"@next/next/no-duplicate-head" = "error"
+"@next/next/no-head-element" = "warn"
+"@next/next/no-head-import-in-document" = "error"
+"@next/next/no-html-link-for-pages" = "error"
+"@next/next/no-img-element" = "warn"
+"@next/next/no-page-custom-font" = "warn"
+"@next/next/no-script-component-in-head" = "error"
+"@next/next/no-styled-jsx-in-document" = "warn"
+"@next/next/no-sync-scripts" = "error"
+"@next/next/no-title-in-document-head" = "warn"
+"@next/next/no-typos" = "warn"
+"@next/next/no-unwanted-polyfillio" = "warn"
+
+# Bun 1.5 lacks this Next.js rule. Load it under a separate plugin name.
+"next-js/no-location-assign-relative-destination" = "warn"
+
+# JSX accessibility.
+"jsx-a11y/alt-text" = ["warn", { elements = ["img"], img = ["Image"] }]
+"jsx-a11y/aria-props" = "warn"
+"jsx-a11y/aria-proptypes" = "warn"
+"jsx-a11y/aria-unsupported-elements" = "warn"
+"jsx-a11y/role-has-required-aria-props" = "warn"
+"jsx-a11y/role-supports-aria-props" = "warn"
